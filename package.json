@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@openrouter/ai-sdk-provider": "^1.4.1",
+    "@voltagent/core": "^1.2.15",
+    "ai": "^5.0.108",
     "next": "16.0.7",
     "react": "19.2.0",
     "react-dom": "19.2.0"
