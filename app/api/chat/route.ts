@@ -1,6 +1,6 @@
 import { contextManager } from "@/lib/context-manager";
 import { gymTrainerAgent, SYSTEM_PROMPT } from "@/lib/voltagent-setup";
-import { streamText } from "ai";
+import { LanguageModel, streamText } from "ai";
 import { NextRequest } from "next/server";
 
 export async function POST(req: NextRequest) {
@@ -27,9 +27,8 @@ export async function POST(req: NextRequest) {
     ];
 
     // Use the model from the agent (or agent's model property)
-    // VoltAgent Agent has a .model property we can use
     const result = await streamText({
-      model: gymTrainerAgent.model, // Access the model from agent
+      model: gymTrainerAgent.model as LanguageModel, // Access the model from agent
       messages: messages,
     });
 
